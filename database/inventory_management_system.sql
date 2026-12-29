@@ -54,7 +54,15 @@ CREATE TABLE `customers` (
 INSERT INTO `customers` (`id`, `Name`, `PhoneNumber`) VALUES
 (24, 'Shahzaib', '7070564601'),
 (23, 'Rashid Makki', '7070564603'),
-(25, 'Shadab', '9818977363');
+(25, 'Shadab', '9818977363'),
+(26, 'Demo Customer 01', '0000000001'),
+(27, 'Demo Customer 02', '0000000002'),
+(28, 'Demo Customer 03', '0000000003'),
+(29, 'Demo Customer 04', '0000000004'),
+(30, 'Demo Customer 05', '0000000005'),
+(31, 'Demo Customer 06', '0000000006'),
+(32, 'Demo Customer 07', '0000000007'),
+(33, 'Demo Customer 08', '0000000008');
 
 -- --------------------------------------------------------
 
@@ -101,7 +109,15 @@ CREATE TABLE `products` (
 INSERT INTO `products` (`id`, `item_number`, `item_group`, `quantity`, `price`) VALUES
 (1, 'AX123456', 'Shirts ', 60, 700.00),
 (2, 'BX123456', 'Shirts', 100, 300.00),
-(3, 'ZX123456', 'Shirts', 40, 800.00);
+(3, 'ZX123456', 'Shirts', 40, 800.00),
+(4, 'DEMO-SH-001', 'Shirts', 40, 650.00),
+(5, 'DEMO-SH-002', 'Shirts', 35, 820.00),
+(6, 'DEMO-TR-001', 'Trousers', 28, 1200.00),
+(7, 'DEMO-DR-001', 'Dresses', 22, 1800.00),
+(8, 'DEMO-JK-001', 'Jackets', 14, 2500.00),
+(9, 'DEMO-AC-001', 'Accessories', 60, 250.00),
+(10, 'DEMO-SH-003', 'Shirts', 45, 950.00),
+(11, 'DEMO-TR-002', 'Trousers', 30, 1450.00);
 
 -- --------------------------------------------------------
 
@@ -124,7 +140,11 @@ CREATE TABLE `purchase` (
 
 INSERT INTO `purchase` (`id`, `invoice`, `shop and address`, `total_items`, `total_amount`, `date_of_purchase`) VALUES
 (1, '123XB123', 'AB, Yamuna Nagar,Delhi', 50, 200000.00, '30/05/2023'),
-(2, 'babab', 'abbaban', 100, 100000.00, '29/05/2023');
+(2, 'babab', 'abbaban', 100, 100000.00, '29/05/2023'),
+(3, 'DEMO-PO-001', 'Demo Textile Supply, Sample City', 50, 46000.00, '04/10/2026'),
+(4, 'DEMO-PO-002', 'Demo Apparel Wholesale, Sample City', 80, 98500.00, '18/11/2026'),
+(5, 'DEMO-PO-003', 'Demo Fashion Goods, Sample City', 45, 67000.00, '02/12/2026'),
+(6, 'DEMO-PO-004', 'Demo Accessories Depot, Sample City', 120, 51500.00, '20/12/2026');
 
 -- --------------------------------------------------------
 
@@ -154,7 +174,22 @@ INSERT INTO `sales` (`id`, `inv_num`, `cust_id`, `price`, `quantity`, `total_amo
 (31, 'INV-3', 25, 900.00, 2, 1800.00, '2023-06-03', 'AX123456'),
 (32, 'INV-3', 25, 800.00, 1, 800.00, '2023-06-03', 'ZX123456'),
 (33, 'INV-4', 23, 700.00, 2, 1400.00, '2023-06-04', 'AX123456'),
-(34, 'INV-5', 23, 300.00, 2, 600.00, '2023-06-04', 'BX123456');
+(34, 'INV-5', 23, 300.00, 2, 600.00, '2023-06-04', 'BX123456'),
+(35, 'INV-6', 26, 650.00, 2, 1300.00, '2026-10-04', 'DEMO-SH-001'),
+(36, 'INV-6', 26, 1200.00, 1, 1200.00, '2026-10-04', 'DEMO-TR-001'),
+(37, 'INV-6', 26, 250.00, 3, 750.00, '2026-10-04', 'DEMO-AC-001'),
+(38, 'INV-7', 27, 820.00, 1, 820.00, '2026-11-18', 'DEMO-SH-002'),
+(39, 'INV-7', 27, 2500.00, 1, 2500.00, '2026-11-18', 'DEMO-JK-001'),
+(40, 'INV-7', 27, 950.00, 2, 1900.00, '2026-11-18', 'DEMO-SH-003'),
+(41, 'INV-7', 27, 250.00, 2, 500.00, '2026-11-18', 'DEMO-AC-001'),
+(42, 'INV-8', 28, 1200.00, 2, 2400.00, '2026-12-03', 'DEMO-TR-001'),
+(43, 'INV-8', 28, 1800.00, 1, 1800.00, '2026-12-03', 'DEMO-DR-001'),
+(44, 'INV-8', 28, 650.00, 3, 1950.00, '2026-12-03', 'DEMO-SH-001'),
+(45, 'INV-8', 28, 250.00, 4, 1000.00, '2026-12-03', 'DEMO-AC-001'),
+(46, 'INV-9', 29, 2500.00, 1, 2500.00, '2026-12-20', 'DEMO-JK-001'),
+(47, 'INV-9', 29, 1450.00, 2, 2900.00, '2026-12-20', 'DEMO-TR-002'),
+(48, 'INV-9', 29, 950.00, 1, 950.00, '2026-12-20', 'DEMO-SH-003'),
+(49, 'INV-9', 29, 1800.00, 2, 3600.00, '2026-12-20', 'DEMO-DR-001');
 
 -- --------------------------------------------------------
 
@@ -231,25 +266,25 @@ ALTER TABLE `billing`
 -- AUTO_INCREMENT for table `customers`
 --
 ALTER TABLE `customers`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `products`
 --
 ALTER TABLE `products`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT for table `purchase`
 --
 ALTER TABLE `purchase`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `sales`
 --
 ALTER TABLE `sales`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `users`
