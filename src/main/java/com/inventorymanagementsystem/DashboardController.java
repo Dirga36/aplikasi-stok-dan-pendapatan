@@ -31,8 +31,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.time.LocalDate;
+import java.time.format.TextStyle;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 
@@ -358,7 +360,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert=new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -418,9 +420,9 @@ public class DashboardController implements Initializable {
             bill_price.setText(String.valueOf((int) product.getPrice()));
         }catch (Exception err){
             Alert alert=new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Message");
+            alert.setTitle("Pesan");
             alert.setHeaderText(null);
-            alert.setContentText("Exception Item Number : "+err.getMessage());
+            alert.setContentText("Kesalahan pada nomor barang: "+err.getMessage());
             alert.showAndWait();
         }
     }
@@ -439,9 +441,9 @@ public class DashboardController implements Initializable {
     public void addBillingData(){
         if(bill_item.getText().isBlank()||bill_quantity.getSelectionModel().isEmpty()||bill_price.getText().isBlank()||bill_total_amount.getText().isBlank()){
             Alert alert=new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Message");
+            alert.setTitle("Pesan");
             alert.setHeaderText(null);
-            alert.setContentText("Please fill the mandatory data such as item number, quantity and price .");
+            alert.setContentText("Harap isi data wajib seperti nomor barang, jumlah, dan harga.");
             alert.showAndWait();
             return;
         }
@@ -459,9 +461,9 @@ public class DashboardController implements Initializable {
                billClearData();
             }else{
                 Alert alert=new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error Message");
+                alert.setTitle("Pesan Kesalahan");
                 alert.setHeaderText(null);
-                alert.setContentText("Please fill the mandatory data such as item number, quantity and price .");
+                alert.setContentText("Harap isi data wajib seperti nomor barang, jumlah, dan harga.");
                 alert.showAndWait();
             }
         }catch (Exception err){
@@ -562,9 +564,9 @@ public class DashboardController implements Initializable {
                 billClearData();
             } else {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error Message");
+                alert.setTitle("Pesan Kesalahan");
                 alert.setHeaderText(null);
-                alert.setContentText("Please fill the mandatory data such as item number, quantity and price .");
+                alert.setContentText("Harap isi data wajib seperti nomor barang, jumlah, dan harga.");
                 alert.showAndWait();
             }
         } catch (Exception err) {
@@ -590,9 +592,9 @@ public class DashboardController implements Initializable {
                 billClearData();
             } else {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Message");
+                alert.setTitle("Pesan");
                 alert.setHeaderText(null);
-                alert.setContentText("No data present in the billing table..");
+                alert.setContentText("Tidak ada data pada tabel tagihan.");
                 alert.showAndWait();
             }
         } catch (Exception err) {
@@ -602,9 +604,9 @@ public class DashboardController implements Initializable {
     public boolean saveCustomerDetails(){
         if(bill_phone.getText().isBlank() || bill_name.getText().isBlank()){
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Message");
+            alert.setTitle("Pesan");
             alert.setHeaderText(null);
-            alert.setContentText("Kindly Fill Customer Name and Phone number.");
+            alert.setContentText("Harap isi nama dan nomor telepon pelanggan.");
             alert.showAndWait();
             return false;
         }
@@ -616,9 +618,9 @@ public class DashboardController implements Initializable {
             resultSet= preparedStatement.executeQuery();
             if (resultSet.next()) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Message");
+                alert.setTitle("Pesan");
                 alert.setHeaderText(null);
-                alert.setContentText("Customer Data is already present in customer table. Proceeding further to save invoice.");
+                alert.setContentText("Data pelanggan sudah tersedia. Proses penyimpanan faktur dilanjutkan.");
                 alert.showAndWait();
                 return true;
             } else {
@@ -632,9 +634,9 @@ public class DashboardController implements Initializable {
                     return true;
                 }else{
                     Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                    alert.setTitle("Message");
+                    alert.setTitle("Pesan");
                     alert.setHeaderText(null);
-                    alert.setContentText("Customer Data not saved. Please fill name and phone number correctly.");
+                    alert.setContentText("Data pelanggan tidak tersimpan. Harap isi nama dan nomor telepon dengan benar.");
                     alert.showAndWait();
                     return false;
                 }
@@ -645,7 +647,7 @@ public class DashboardController implements Initializable {
         return false;
     }
     public void saveInvoiceDetails(){
-        // GET CUSTOMER ID FOR MAPPING INVOICE RECORDS
+        // Ambil ID pelanggan untuk menghubungkan catatan faktur.
         connection=Database.getInstance().connectDB();
         String sql="SELECT id FROM CUSTOMERS WHERE PHONENUMBER=?";
         try{
@@ -654,11 +656,11 @@ public class DashboardController implements Initializable {
             resultSet=preparedStatement.executeQuery();
             if(resultSet.next()){
                   String custId=resultSet.getString("id");
-                  // GET BILLING TABLE DETAILS
+                  // Ambil detail tabel tagihan.
                   String getBillingDetails="SELECT * FROM BILLING";
                   preparedStatement=connection.prepareStatement(getBillingDetails);
                   resultSet=preparedStatement.executeQuery();
-                  // SAVE INVOICE DETAILS ALONG WITH CUSTOMER ID AND DATE IN SALES TABLE
+                  // Simpan detail faktur beserta ID pelanggan dan tanggal pada tabel penjualan.
                   int count=0;
                   while (resultSet.next()){
                       String salesDetailsSQL="INSERT INTO sales(inv_num,item_number,cust_id,price,quantity,total_amount,date) VALUES(?,?,?,?,?,?,?)";
@@ -680,22 +682,22 @@ public class DashboardController implements Initializable {
                       setInvoiceNum();
                       showDashboardData();
                       Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                      alert.setTitle("Message");
+                      alert.setTitle("Pesan");
                       alert.setHeaderText(null);
-                      alert.setContentText("Data is successfully saved in the sales tables. ");
+                      alert.setContentText("Data berhasil disimpan pada tabel penjualan.");
                       alert.showAndWait();
                   }else{
                       Alert alert = new Alert(Alert.AlertType.ERROR);
-                      alert.setTitle("Error Message");
+                      alert.setTitle("Pesan Kesalahan");
                       alert.setHeaderText(null);
-                      alert.setContentText("No Data saved in the sales table. ");
+                      alert.setContentText("Tidak ada data yang disimpan pada tabel penjualan.");
                       alert.showAndWait();
                   }
             }else{
                 Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error Message");
+                alert.setTitle("Pesan Kesalahan");
                 alert.setHeaderText(null);
-                alert.setContentText("Kindly fill Customer Details such as Name and Phone Number correctly.");
+                alert.setContentText("Harap isi detail pelanggan, seperti nama dan nomor telepon, dengan benar.");
                 alert.showAndWait();
             }
         }catch (Exception err){
@@ -706,11 +708,11 @@ public class DashboardController implements Initializable {
     }
 
     public void billSave(){
-        // Save Customer Details
+        // Simpan detail pelanggan.
         if(!saveCustomerDetails()) {
             return;
         }
-        //Save Invoice Details in Sales Table and Reference Customer
+        // Simpan detail faktur pada tabel penjualan dan hubungkan dengan pelanggan.
         saveInvoiceDetails();
 
     }
@@ -749,7 +751,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -796,9 +798,9 @@ public class DashboardController implements Initializable {
             resultSet=preparedStatement.executeQuery();
             if(resultSet.next()){
                 Alert alert=new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Message");
+                alert.setTitle("Pesan");
                 alert.setHeaderText(null);
-                alert.setContentText("Customer already present in the customer table.");
+                alert.setContentText("Pelanggan sudah tercatat pada tabel pelanggan.");
                 alert.showAndWait();
                 return false;
             }else {
@@ -826,9 +828,9 @@ public class DashboardController implements Initializable {
                 customerClearData();
             }else{
                 Alert alert=new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error Message");
+                alert.setTitle("Pesan Kesalahan");
                 alert.setHeaderText(null);
-                alert.setContentText("Please fill the mandatory data such as name and phone number.");
+                alert.setContentText("Harap isi data wajib seperti nama dan nomor telepon.");
                 alert.showAndWait();
             }
         }catch (Exception err){
@@ -849,9 +851,9 @@ public class DashboardController implements Initializable {
     public void updateCustomerData(){
         if(cust_field_phone.getText().isBlank() || cust_field_name.getText().isBlank() ){
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Message");
+            alert.setTitle("Pesan");
             alert.setHeaderText(null);
-            alert.setContentText("Please fill the mandatory data such as name, phone number .");
+            alert.setContentText("Harap isi nama dan nomor telepon.");
             alert.showAndWait();
             return;
         }
@@ -867,9 +869,9 @@ public class DashboardController implements Initializable {
                 customerClearData();
             } else {
                 Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Error Message");
+                alert.setTitle("Pesan Kesalahan");
                 alert.setHeaderText(null);
-                alert.setContentText("Please fill the mandatory data such as name, phone number .");
+                alert.setContentText("Harap isi nama dan nomor telepon.");
                 alert.showAndWait();
             }
         } catch (Exception err) {
@@ -880,9 +882,9 @@ public class DashboardController implements Initializable {
     public void deleteCustomerData(){
         if(customer_table.getSelectionModel().isEmpty()){
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Message");
+            alert.setTitle("Pesan");
             alert.setHeaderText(null);
-            alert.setContentText("Please select customer for deletion.");
+            alert.setContentText("Pilih pelanggan yang akan dihapus.");
             alert.showAndWait();
             return;
         }
@@ -897,15 +899,15 @@ public class DashboardController implements Initializable {
                 customerClearData();
             } else {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Message");
+                alert.setTitle("Pesan");
                 alert.setHeaderText(null);
-                alert.setContentText("No data present in the customer table.");
+                alert.setContentText("Tidak ada data pada tabel pelanggan.");
                 alert.showAndWait();
             }
         } catch (Exception err) {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -943,7 +945,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1013,7 +1015,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1081,7 +1083,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1106,7 +1108,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1124,6 +1126,7 @@ public class DashboardController implements Initializable {
     public void getSalesDetailsOfThisMonth(){
         LocalDate date=LocalDate.now();
         String monthName=date.getMonth().toString();
+        String displayMonthName=date.getMonth().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("id")).toUpperCase(Locale.ROOT);
         connection=Database.getInstance().connectDB();
         String sql="SELECT SUM(total_amount) as total_sales_this_month FROM SALES WHERE MONTHNAME(DATE)=?";
         try{
@@ -1137,12 +1140,12 @@ public class DashboardController implements Initializable {
                 }else{
                     dash_total_sales_this_month.setText(result);
                 }
-                dash_total_sales_this_month_name.setText(monthName);
+                dash_total_sales_this_month_name.setText(displayMonthName);
             }
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1151,6 +1154,7 @@ public class DashboardController implements Initializable {
     public void getItemSoldThisMonth(){
         LocalDate date=LocalDate.now();
         String monthName=date.getMonth().toString();
+        String displayMonthName=date.getMonth().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("id")).toUpperCase(Locale.ROOT);
         connection=Database.getInstance().connectDB();
         String sql="SELECT SUM(quantity) as total_items_sold_this_month FROM SALES WHERE MONTHNAME(DATE)=?";
         try{
@@ -1164,12 +1168,12 @@ public class DashboardController implements Initializable {
                 }else{
                     dash_total_items_sold_this_month.setText(result);
                 }
-                dash_total_sales_items_this_month_name.setText(monthName);
+                dash_total_sales_items_this_month_name.setText(displayMonthName);
             }
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1203,7 +1207,7 @@ public class DashboardController implements Initializable {
         }catch (Exception err){
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setHeight(500);
-            alert.setTitle("Error Message");
+            alert.setTitle("Pesan Kesalahan");
             alert.setHeaderText(null);
             alert.setContentText(err.getMessage());
             alert.showAndWait();
@@ -1213,28 +1217,28 @@ public class DashboardController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Exports all modules to other modules
+        // Ekspor semua modul agar dapat digunakan oleh modul lain.
         Modules.exportAllToAll();
 
         setUsername();
         activateDashboard();
 
-//      DASHBOARD PANE
+//      Panel dasbor
         showDashboardData();
 
-//      BILLING PANE
+//      Panel tagihan
         setAutoCompleteItemNumber();
         comboBoxQuantity();
         setInvoiceNum();
         showBillingData();
 
-//      CUSTOMER PANE
+//      Panel pelanggan
         showCustomerData();
 
-//      SALES PANE
+//      Panel penjualan
         showSalesData();
 
-//      Purchase Pane
+//      Panel pembelian
         showPurchaseData();
     }
 }
