@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="700.0" prefWidth="1040.0" stylesheets="@store-workflow.css"
+            xmlns="http://javafx.com/javafx/11.0.2" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.inventorymanagementsystem.StoreWorkflowController">
+   <children>
+      <VBox spacing="16.0" AnchorPane.bottomAnchor="20.0" AnchorPane.leftAnchor="22.0"
+            AnchorPane.rightAnchor="22.0" AnchorPane.topAnchor="20.0">
+         <padding><Insets bottom="8.0" left="8.0" right="8.0" top="8.0"/></padding>
+         <Label text="ALUR PENGELOLAAN STOK DAN PENDAPATAN" styleClass="title">
+            <font><Font name="Arial Bold" size="22.0"/></font>
+         </Label>
+         <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+               <Tab text="Tambah Stok">
+                  <content>
+                     <VBox spacing="14.0" styleClass="tab-content">
+                        <Label text="Barang baru diisi dengan nama, kategori, dan harga jual. Barang terdaftar cukup diisi kode dan jumlah masuk." wrapText="true"/>
+                        <GridPane hgap="12.0" vgap="12.0">
+                           <Label text="Kode barang" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                           <TextField fx:id="stockItemNumber" promptText="Kode barang" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                           <Label text="Nama barang baru" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                           <TextField fx:id="stockItemName" promptText="Nama untuk barang baru" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                           <Label text="Kategori" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                           <TextField fx:id="stockCategory" promptText="Kategori untuk barang baru" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                           <Label text="Harga jual" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                           <TextField fx:id="stockPrice" promptText="Harga untuk barang baru" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                           <Label text="Jumlah masuk" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                           <TextField fx:id="stockQuantity" promptText="Jumlah harus lebih dari 0" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                           <Button text="Simpan Stok Masuk" onAction="#saveStock" styleClass="primary"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                        </GridPane>
+                     </VBox>
+                  </content>
+               </Tab>
+               <Tab text="Catat Pesanan">
+                  <content>
+                     <VBox spacing="12.0" styleClass="tab-content">
+                        <Label text="Pesanan yang tersimpan belum mengurangi stok dan belum masuk pendapatan." wrapText="true"/>
+                        <HBox spacing="10.0">
+                           <TextField fx:id="orderItemNumber" promptText="Kode barang"/>
+                           <TextField fx:id="orderQuantity" promptText="Jumlah"/>
+                           <Button text="Tambah barang" onAction="#addOrderItem"/>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <Label text="Telepon pelanggan (opsional)" />
+                           <TextField fx:id="customerPhone" promptText="Nomor telepon terdaftar" HBox.hgrow="ALWAYS"/>
+                        </HBox>
+                        <ListView fx:id="orderDraft" prefHeight="100.0" VBox.vgrow="NEVER"/>
+                        <HBox spacing="10.0">
+                           <Button text="Simpan Pesanan" onAction="#saveOrder" styleClass="primary"/>
+                           <Button text="Muat Ulang Pesanan" onAction="#refreshOrders"/>
+                           <Button text="Cari / Cetak Faktur" onAction="#openInvoiceSearch"/>
+                        </HBox>
+                        <Label text="Semua pesanan"/>
+                        <TableView fx:id="ordersTable" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="orderIdColumn" text="ID" prefWidth="50.0"/>
+                              <TableColumn fx:id="orderNumberColumn" text="Nomor pesanan" prefWidth="250.0"/>
+                              <TableColumn fx:id="orderCustomerColumn" text="Pelanggan" prefWidth="145.0"/>
+                              <TableColumn fx:id="orderDateColumn" text="Dibuat" prefWidth="150.0"/>
+                              <TableColumn fx:id="orderTotalColumn" text="Total" prefWidth="130.0"/>
+                              <TableColumn fx:id="orderStatusColumn" text="Status" prefWidth="120.0"/>
+                           </columns>
+                        </TableView>
+                     </VBox>
+                  </content>
+               </Tab>
+               <Tab text="Konfirmasi Pembayaran">
+                  <content>
+                     <VBox spacing="12.0" styleClass="tab-content">
+                        <Label text="Stok dikurangi dan pendapatan dicatat hanya setelah pembayaran benar-benar diterima." wrapText="true"/>
+                        <HBox spacing="10.0">
+                           <Button text="Konfirmasi Lunas" onAction="#confirmSelectedPayment" styleClass="primary"/>
+                           <Button text="Batalkan Pesanan" onAction="#cancelSelectedOrder" styleClass="secondary"/>
+                           <Button text="Muat Ulang" onAction="#refreshOrders"/>
+                        </HBox>
+                        <TableView fx:id="pendingOrdersTable" VBox.vgrow="ALWAYS">
+                           <columns>
+                              <TableColumn fx:id="pendingIdColumn" text="ID" prefWidth="55.0"/>
+                              <TableColumn fx:id="pendingNumberColumn" text="Nomor pesanan" prefWidth="270.0"/>
+                              <TableColumn fx:id="pendingCustomerColumn" text="Pelanggan" prefWidth="170.0"/>
+                              <TableColumn fx:id="pendingDateColumn" text="Dibuat" prefWidth="170.0"/>
+                              <TableColumn fx:id="pendingTotalColumn" text="Total" prefWidth="160.0"/>
+                           </columns>
+                        </TableView>
+                     </VBox>
+                  </content>
+               </Tab>
+               <Tab text="Laporan Pendapatan">
+                  <content>
+                     <VBox spacing="18.0" styleClass="tab-content">
+                        <Label text="Pilih bulan dan tahun untuk melihat transaksi yang sudah lunas."/>
+                        <HBox spacing="12.0">
+                           <Label text="Bulan (1-12)"/>
+                           <ComboBox fx:id="reportMonth" prefWidth="110.0" onAction="#refreshReport"/>
+                           <Label text="Tahun"/>
+                           <ComboBox fx:id="reportYear" prefWidth="130.0" onAction="#refreshReport"/>
+                           <Button text="Tampilkan Laporan" onAction="#refreshReport" styleClass="primary"/>
+                        </HBox>
+                        <GridPane hgap="18.0" vgap="16.0">
+                           <Label text="Total pendapatan" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                           <Label fx:id="reportRevenue" text="Rp0" styleClass="report-value" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                           <Label text="Jumlah transaksi lunas" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                           <Label fx:id="reportTransactions" text="0" styleClass="report-value" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        </GridPane>
+                     </VBox>
+                  </content>
+               </Tab>
+            </tabs>
+         </TabPane>
+      </VBox>
+   </children>
+</AnchorPane>

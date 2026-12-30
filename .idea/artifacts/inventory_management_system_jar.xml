@@ -1,6 +1,6 @@
 <component name="ArtifactManager">
   <artifact type="jar" name="inventory-management-system:jar">
-    <output-path>$PROJECT_DIR$/out/artifacts/inventory_management_system_jar</output-path>
+    <output-path>$PROJECT_DIR$/out/artifacts/sistem_manajemen_toko_db_jar</output-path>
     <root id="archive" name="inventory-management-system.jar">
       <element id="directory" name="META-INF">
         <element id="file-copy" path="$PROJECT_DIR$/src/META-INF/MANIFEST.MF" />

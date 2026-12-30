@@ -33,6 +33,18 @@ Catatan: Deskripsi di atas dapat diperluas atau disesuaikan dengan fitur, teknol
 - Untuk membuat berkas JAR yang dapat dijalankan di direktori shade:
 
             mvn compile package
+
+## Alur stok dan pendapatan
+
+Menu **ALUR TOKO** menyediakan empat kegiatan: tambah stok, catat pesanan, konfirmasi pembayaran, dan laporan pendapatan.
+Untuk instalasi baru, siapkan database kosong `sistem_manajemen_toko_db`, lalu impor `database/sistem_manajemen_toko_db.sql`
+sebelum menjalankan aplikasi. Skrip tersebut membuat tabel alur baru (`store_orders`, `store_order_items`, dan `stock_movements`)
+serta tabel yang digunakan fitur lama; jangan impor ulang ke database yang sudah berisi data.
+
+Pesanan yang menunggu pembayaran tidak mengurangi stok dan tidak masuk pendapatan. Pembayaran yang berhasil memeriksa stok
+lagi, lalu dalam satu transaksi menandai pesanan lunas, mengurangi stok, mencatat pergerakan barang, dan menulis baris penjualan.
+Pesanan yang dibatalkan tidak mengubah stok maupun pendapatan. Nomor telepon pelanggan pada pesanan bersifat opsional, tetapi
+jika diisi harus cocok dengan data pelanggan yang sudah tersimpan.
            
 ## Demonstrasi
 

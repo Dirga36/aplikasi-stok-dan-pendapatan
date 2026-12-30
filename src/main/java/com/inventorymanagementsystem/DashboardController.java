@@ -267,6 +267,24 @@ public class DashboardController implements Initializable {
         System.exit(0);
     }
 
+    @FXML
+    public void openStoreWorkflow() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("store-workflow.fxml"));
+            Stage stage = new Stage();
+            stage.setTitle("Alur Pengelolaan Stok dan Pendapatan");
+            stage.setScene(new Scene(root));
+            stage.initOwner(billing_btn.getScene().getWindow());
+            stage.show();
+        } catch (Exception exception) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Pesan Kesalahan");
+            alert.setHeaderText(null);
+            alert.setContentText(exception.getMessage());
+            alert.showAndWait();
+        }
+    }
+
     public void activateAnchorPane(){
         dashboard_btn.setOnMouseClicked(mouseEvent -> {
             dasboard_pane.setVisible(true);
@@ -719,7 +737,7 @@ public class DashboardController implements Initializable {
 
     public void printBill(){
      connection=Database.getInstance().connectDB();
-     String sql="SELECT * FROM `sales` s INNER JOIN customers c ON s.cust_id=c.id and s.inv_num=(SELECT MAX(inv_num) as inv_num FROM `sales`)";
+     String sql="SELECT * FROM `sales` s LEFT JOIN customers c ON s.cust_id=c.id WHERE s.inv_num=(SELECT inv_num FROM `sales` ORDER BY id DESC LIMIT 1)";
      try{
          JasperDesign jasperDesign= JRXmlLoader.load(this.getClass().getClassLoader().getResourceAsStream("jasper-reports/Invoice.jrxml"));
          JRDesignQuery updateQuery=new JRDesignQuery();
@@ -955,7 +973,7 @@ public class DashboardController implements Initializable {
     public ObservableList<Sales> listSalesData(){
         ObservableList<Sales> salesList=FXCollections.observableArrayList();
         connection=Database.getInstance().connectDB();
-        String sql="SELECT * FROM SALES s INNER JOIN CUSTOMERS c ON s.cust_id=c.id";
+        String sql="SELECT * FROM SALES s LEFT JOIN CUSTOMERS c ON s.cust_id=c.id";
         try{
             statement=connection.createStatement();
             resultSet=statement.executeQuery(sql);
@@ -985,7 +1003,7 @@ public class DashboardController implements Initializable {
     }
     public void printSalesDetails(){
         connection=Database.getInstance().connectDB();
-        String sql="SELECT * FROM sales s INNER JOIN customers c ON s.cust_id=c.id";
+        String sql="SELECT * FROM sales s LEFT JOIN customers c ON s.cust_id=c.id";
         try{
             JasperDesign jasperDesign= JRXmlLoader.load(this.getClass().getClassLoader().getResourceAsStream("jasper-reports/sales_report.jrxml"));
             JRDesignQuery updateQuery=new JRDesignQuery();
@@ -1117,21 +1135,32 @@ public class DashboardController implements Initializable {
     }
 
     public void getTotalStocks(){
-        int totalPurchase=Integer.parseInt(dash_total_purchase.getText());
-        int total_sold= Integer.parseInt(dash_total_sold.getText());
-        int totalStockLeft=totalPurchase-total_sold;
-        dash_total_stocks.setText(String.valueOf(totalStockLeft));
+        connection=Database.getInstance().connectDB();
+        String sql="SELECT COALESCE(SUM(quantity),0) AS total_stock FROM products";
+        try{
+            statement=connection.createStatement();
+            resultSet=statement.executeQuery(sql);
+            if(resultSet.next()){
+                dash_total_stocks.setText(resultSet.getString("total_stock"));
+            }
+        }catch (Exception err){
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Pesan Kesalahan");
+            alert.setHeaderText(null);
+            alert.setContentText(err.getMessage());
+            alert.showAndWait();
+        }
     }
 
     public void getSalesDetailsOfThisMonth(){
         LocalDate date=LocalDate.now();
-        String monthName=date.getMonth().toString();
         String displayMonthName=date.getMonth().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("id")).toUpperCase(Locale.ROOT);
         connection=Database.getInstance().connectDB();
-        String sql="SELECT SUM(total_amount) as total_sales_this_month FROM SALES WHERE MONTHNAME(DATE)=?";
+        String sql="SELECT SUM(total_amount) as total_sales_this_month FROM SALES WHERE MONTH(STR_TO_DATE(date,'%Y-%m-%d'))=? AND YEAR(STR_TO_DATE(date,'%Y-%m-%d'))=?";
         try{
             preparedStatement=connection.prepareStatement(sql);
-            preparedStatement.setString(1,monthName);
+            preparedStatement.setInt(1,date.getMonthValue());
+            preparedStatement.setInt(2,date.getYear());
             resultSet=preparedStatement.executeQuery();
             while (resultSet.next()){
                 String result=resultSet.getString("total_sales_this_month");
@@ -1153,13 +1182,13 @@ public class DashboardController implements Initializable {
     }
     public void getItemSoldThisMonth(){
         LocalDate date=LocalDate.now();
-        String monthName=date.getMonth().toString();
         String displayMonthName=date.getMonth().getDisplayName(TextStyle.FULL, Locale.forLanguageTag("id")).toUpperCase(Locale.ROOT);
         connection=Database.getInstance().connectDB();
-        String sql="SELECT SUM(quantity) as total_items_sold_this_month FROM SALES WHERE MONTHNAME(DATE)=?";
+        String sql="SELECT SUM(quantity) as total_items_sold_this_month FROM SALES WHERE MONTH(STR_TO_DATE(date,'%Y-%m-%d'))=? AND YEAR(STR_TO_DATE(date,'%Y-%m-%d'))=?";
         try{
             preparedStatement=connection.prepareStatement(sql);
-            preparedStatement.setString(1,monthName);
+            preparedStatement.setInt(1,date.getMonthValue());
+            preparedStatement.setInt(2,date.getYear());
             resultSet=preparedStatement.executeQuery();
             while (resultSet.next()){
                 String result=resultSet.getString("total_items_sold_this_month");

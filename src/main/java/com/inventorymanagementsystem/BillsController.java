@@ -49,14 +49,15 @@ public class BillsController implements Initializable {
 
     public void searchAndPrintBillDetails(){
         connection= Database.getInstance().connectDB();
-        String sql="SELECT * FROM `sales` s INNER JOIN customers c ON s.cust_id=c.id and s.inv_num='" +bills_search_invoice_number.getText() + "'";
         try{
             JasperDesign jasperDesign= JRXmlLoader.load(this.getClass().getClassLoader().getResourceAsStream("jasper-reports/Invoice.jrxml"));
             JRDesignQuery updateQuery=new JRDesignQuery();
-            updateQuery.setText(sql);
+            java.util.Map<String, Object> parameters = new java.util.HashMap<>();
+            parameters.put("invoiceNumber", bills_search_invoice_number.getText().trim());
+            updateQuery.setText("SELECT * FROM `sales` s LEFT JOIN customers c ON s.cust_id=c.id WHERE s.inv_num=$P{invoiceNumber}");
             jasperDesign.setQuery(updateQuery);
             JasperReport jasperReport= JasperCompileManager.compileReport(jasperDesign);
-            JasperPrint jasperPrint= JasperFillManager.fillReport(jasperReport,null,connection);
+            JasperPrint jasperPrint= JasperFillManager.fillReport(jasperReport,parameters,connection);
             JasperViewer.viewReport(jasperPrint ,false);
         }catch (Exception err){
             System.out.println(err.getMessage());

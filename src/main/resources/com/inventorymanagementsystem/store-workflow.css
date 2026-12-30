@@ -1,0 +1,34 @@
+.root {
+    -fx-background-color: #f7fafb;
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+}
+
+.title {
+    -fx-text-fill: #12515b;
+}
+
+.tab-content {
+    -fx-padding: 18px;
+}
+
+.primary {
+    -fx-background-color: #12515b;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.secondary {
+    -fx-background-color: #fff1d2;
+    -fx-text-fill: #805000;
+}
+
+.report-value {
+    -fx-text-fill: #12515b;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+.table-view {
+    -fx-border-color: #d3e2e5;
+}

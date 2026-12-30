@@ -97,6 +97,7 @@ INSERT INTO `inv_seq` (`next_not_cached_value`, `minimum_value`, `maximum_value`
 CREATE TABLE `products` (
   `id` int(11) NOT NULL,
   `item_number` varchar(255) NOT NULL,
+  `item_name` varchar(255) NOT NULL DEFAULT '',
   `item_group` varchar(255) NOT NULL,
   `quantity` int(11) NOT NULL,
   `price` double(50,2) NOT NULL
@@ -155,7 +156,7 @@ INSERT INTO `purchase` (`id`, `invoice`, `shop and address`, `total_items`, `tot
 CREATE TABLE `sales` (
   `id` int(11) NOT NULL,
   `inv_num` varchar(255) NOT NULL,
-  `cust_id` int(11) NOT NULL,
+  `cust_id` int(11) DEFAULT NULL,
   `price` double(50,2) NOT NULL,
   `quantity` int(11) NOT NULL,
   `total_amount` double(50,2) NOT NULL,
@@ -231,7 +232,8 @@ ALTER TABLE `customers`
 -- Indexes for table `products`
 --
 ALTER TABLE `products`
-  ADD PRIMARY KEY (`id`);
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `item_number` (`item_number`);
 
 --
 -- Indexes for table `purchase`
@@ -291,6 +293,53 @@ ALTER TABLE `sales`
 --
 ALTER TABLE `users`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+-- A pending order does not change stock or appear in the sales ledger.
+CREATE TABLE `store_orders` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `order_number` varchar(40) NOT NULL,
+  `cust_id` int(11) DEFAULT NULL,
+  `status` varchar(16) NOT NULL DEFAULT 'PENDING',
+  `total_amount` decimal(14,2) NOT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  `paid_at` datetime DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `order_number` (`order_number`),
+  KEY `status_created_at` (`status`,`created_at`),
+  CONSTRAINT `store_orders_customer_fk` FOREIGN KEY (`cust_id`) REFERENCES `customers` (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `store_order_items` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `order_id` int(11) NOT NULL,
+  `product_id` int(11) NOT NULL,
+  `item_number` varchar(255) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `unit_price` decimal(14,2) NOT NULL,
+  `total_amount` decimal(14,2) NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `order_product` (`order_id`,`product_id`),
+  KEY `product_id` (`product_id`),
+  CONSTRAINT `store_order_items_order_fk` FOREIGN KEY (`order_id`) REFERENCES `store_orders` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `store_order_items_product_fk` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`),
+  CONSTRAINT `store_order_items_quantity_positive` CHECK (`quantity` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE `stock_movements` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `product_id` int(11) NOT NULL,
+  `movement_type` varchar(8) NOT NULL,
+  `quantity` int(11) NOT NULL,
+  `reference_type` varchar(16) NOT NULL,
+  `reference_id` int(11) DEFAULT NULL,
+  `note` varchar(255) DEFAULT NULL,
+  `created_at` datetime NOT NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `product_created_at` (`product_id`,`created_at`),
+  KEY `reference` (`reference_type`,`reference_id`),
+  CONSTRAINT `stock_movements_product_fk` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`),
+  CONSTRAINT `stock_movements_quantity_positive` CHECK (`quantity` > 0)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
 -- Constraints for dumped tables

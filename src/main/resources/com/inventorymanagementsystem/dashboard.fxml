@@ -45,7 +45,7 @@
                         <FontAwesomeIconView fill="WHITE" glyphName="SHOPPING_CART" size="1.2em" />
                      </graphic>
                   </Button>
-                  <Button fx:id="billing_btn" layoutX="39.0" layoutY="310.0" mnemonicParsing="false" onAction="#activateDashboard" onMouseClicked="#activateAnchorPane" prefWidth="200.0" styleClass="navbutton" stylesheets="@dashboard.css" text="TAGIHAN" textFill="WHITE">
+                  <Button fx:id="billing_btn" layoutX="39.0" layoutY="310.0" mnemonicParsing="false" onAction="#openStoreWorkflow" prefWidth="200.0" styleClass="navbutton" stylesheets="@dashboard.css" text="ALUR TOKO" textFill="WHITE">
                      <font>
                         <Font size="16.0" />
                      </font>
