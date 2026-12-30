@@ -87,7 +87,7 @@
                   </Button>
                   <AnchorPane layoutX="-2.0" prefHeight="47.0" prefWidth="741.0">
                      <children>
-                        <Label layoutX="26.0" layoutY="4.0" prefHeight="42.0" prefWidth="530.0" text="SISTEM MANAJEMEN FASHION CLUB">
+                        <Label layoutX="26.0" layoutY="4.0" prefHeight="42.0" prefWidth="530.0" text="SISTEM PENGELOLAAN STOK BARANG DAN PENCATATAN TOKO">
                            <font>
                               <Font name="Cooper Black" size="24.0" />
                            </font>

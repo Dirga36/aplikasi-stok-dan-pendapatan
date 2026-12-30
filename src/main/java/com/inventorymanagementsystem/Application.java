@@ -19,7 +19,7 @@ public class Application extends javafx.application.Application {
     public void start(Stage stage) throws IOException {
         Parent root = FXMLLoader.load(getClass().getResource("login-view.fxml"));
         Scene scene = new Scene(root);
-        stage.setTitle("Sistem Manajemen Persediaan Fashion Club");
+        stage.setTitle("Sistem Manajemen Pengelolaan Stok Barang & Catatan Pendapatan Toko");
         root.setOnMousePressed((event)->{
             x=event.getSceneX();
             y=event.getSceneY();

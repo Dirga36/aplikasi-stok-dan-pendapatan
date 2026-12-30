@@ -1,5 +1,5 @@
-# Sistem Manajemen Persediaan
-Sistem Manajemen Persediaan adalah aplikasi desktop yang dikembangkan menggunakan JavaFX dan MySQL untuk mempermudah pengelolaan tagihan, laporan penjualan, dan pembelian. Aplikasi ini menyediakan antarmuka yang mudah digunakan serta fitur untuk mengelola persediaan dan membuat laporan.
+# Sistem Manajemen Pengelolaan Stok Barang & Catatan Pendapatan Toko
+Sistem Manajemen Pengelolaan Stok Barang & Catatan Pendapatan Toko adalah aplikasi desktop yang dikembangkan menggunakan JavaFX dan MySQL untuk mempermudah pengelolaan tagihan, laporan penjualan, dan pembelian. Aplikasi ini menyediakan antarmuka yang mudah digunakan serta fitur untuk mengelola persediaan dan membuat laporan.
 
 ## Persyaratan
 **Persyaratan Sistem:**
